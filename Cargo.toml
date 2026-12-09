@@ -1,24 +1,28 @@
 [package]
-name = "sigmaos_eject"
+name = "sigmaos-eject"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS component: SigmaOS-eject"
+description = "eject(1)-compatible removable media eject tool"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-eject"
 license = "GPL-3.0-or-later"
-keywords = ["sigmaos", "os", "systems"]
+keywords = ["sigmaos", "os", "systems", "eject", "cdrom"]
 categories = ["os"]
 publish = false
 
 [lib]
-name = "sigmaos_eject_lib"
+name = "sigmaos_eject"
 path = "src/lib.rs"
 crate-type = ["rlib"]
 
+[[bin]]
+name = "eject"
+path = "src/main.rs"
+
 [dependencies]
 thiserror = "1.0"
-log = "0.4"
+libc = "0.2"
 
 [dev-dependencies]
 pretty_assertions = "1.4"
