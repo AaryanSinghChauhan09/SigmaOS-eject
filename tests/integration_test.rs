@@ -15,7 +15,10 @@ fn finds_longest_mountpoint() {
         ("/dev/sr0".to_string(), "/media/cdrom".to_string()),
     ];
     assert_eq!(find_mountpoint(&m, "/media/cdrom"), Some("/media/cdrom"));
-    assert_eq!(find_mountpoint(&m, "/media/cdrom/file.iso"), Some("/media/cdrom"));
+    assert_eq!(
+        find_mountpoint(&m, "/media/cdrom/file.iso"),
+        Some("/media/cdrom")
+    );
     assert_eq!(find_mountpoint(&m, "/etc"), Some("/"));
 }
 
@@ -40,7 +43,10 @@ fn default_devices_order() {
 fn cdrom_detection() {
     // is_cdrom is private; verify via default target behavior indirectly.
     // Just ensure paths classify by name through public API surface.
-    let t = Target { device: "/dev/sr0".into(), via: "device" };
+    let t = Target {
+        device: "/dev/sr0".into(),
+        via: "device",
+    };
     assert_eq!(t.device, std::path::Path::new("/dev/sr0"));
 }
 

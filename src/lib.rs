@@ -58,7 +58,9 @@ pub struct Target {
 }
 
 fn is_block_device(p: &Path) -> bool {
-    fs::metadata(p).map(|m| m.file_type().is_block_device()).unwrap_or(false)
+    fs::metadata(p)
+        .map(|m| m.file_type().is_block_device())
+        .unwrap_or(false)
 }
 
 fn is_cdrom(p: &Path) -> bool {
@@ -93,7 +95,10 @@ pub fn parse_mounts(data: &str) -> Vec<(String, String)> {
 pub fn find_mountpoint<'a>(mounts: &'a [(String, String)], path: &str) -> Option<&'a str> {
     mounts
         .iter()
-        .filter(|(_, m)| path == m.trim_end_matches('/') || path.starts_with(&format!("{}/", m.trim_end_matches('/'))))
+        .filter(|(_, m)| {
+            path == m.trim_end_matches('/')
+                || path.starts_with(&format!("{}/", m.trim_end_matches('/')))
+        })
         .max_by_key(|(_, m)| m.len())
         .map(|(_, m)| m.as_str())
 }
@@ -110,7 +115,10 @@ pub fn resolve_targets(
     for a in args {
         let p = PathBuf::from(a);
         if is_block_device(&p) {
-            out.push(Target { device: p, via: "device" });
+            out.push(Target {
+                device: p,
+                via: "device",
+            });
             continue;
         }
         // Maybe a file/dir on a mounted filesystem.
@@ -122,7 +130,10 @@ pub fn resolve_targets(
                     if let Some(d) = dev {
                         let dp = PathBuf::from(&d);
                         if is_block_device(&dp) {
-                            out.push(Target { device: dp, via: "mountpoint" });
+                            out.push(Target {
+                                device: dp,
+                                via: "mountpoint",
+                            });
                             continue;
                         }
                     }
@@ -132,7 +143,10 @@ pub fn resolve_targets(
         // Bare name → try /dev/<name>.
         let dev = PathBuf::from("/dev").join(a);
         if is_block_device(&dev) {
-            out.push(Target { device: dev, via: "device" });
+            out.push(Target {
+                device: dev,
+                via: "device",
+            });
             continue;
         }
         return Err(ComponentError::EjectFailed {
@@ -147,7 +161,10 @@ pub fn resolve_targets(
 pub fn default_target(opts: &EjectOptions) -> ComponentResult<Target> {
     for d in default_devices() {
         if is_block_device(&d) && (!opts.cdrom_only || is_cdrom(&d)) {
-            return Ok(Target { device: d, via: "default" });
+            return Ok(Target {
+                device: d,
+                via: "default",
+            });
         }
     }
     Err(ComponentError::NoDevice)
