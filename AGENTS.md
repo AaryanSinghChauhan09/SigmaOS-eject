@@ -26,3 +26,7 @@ cargo fmt --check
   `CDROMEJECT` ioctl on the block device.
 - `-r` restricts to CD-ROM devices, `-f` forces past errors, `-n` is
   a dry run that reports the resolved device without ejecting.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-eject-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
