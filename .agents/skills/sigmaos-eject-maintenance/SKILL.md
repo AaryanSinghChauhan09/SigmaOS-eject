@@ -1,6 +1,6 @@
 ---
 name: sigmaos-eject-maintenance
-description: Maintain SigmaOS-eject (system): eject(1)-compatible removable media eject/lock tool
+description: "Maintain SigmaOS-eject (system): eject(1)-compatible removable media eject/lock tool"
 ---
 
 # SigmaOS-eject Maintenance & Parity Skill
