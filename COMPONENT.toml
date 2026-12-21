@@ -8,7 +8,7 @@ description = "eject(1)-compatible removable media eject/lock tool"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["eject", "sigmaos-eject"]
 depends_on = []
 
 [maturity]
