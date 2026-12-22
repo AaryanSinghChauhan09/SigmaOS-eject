@@ -6,7 +6,7 @@ eject(1)-compatible removable media eject/lock tool
 - **Engine:** SigmaOS-eject
 - **Tier:** 2
 - **Language:** Rust
-- **Provides:** component
+- **Provides:** `eject`, `sigmaos-eject`
 
 Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
 multi-repository component ecosystem.
