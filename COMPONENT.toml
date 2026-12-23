@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-eject"
 tier = 2
-stability = "implemented"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
 description = "eject(1)-compatible removable media eject/lock tool"
