@@ -1,6 +1,7 @@
 ## SigmaOS-eject
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-eject — Development Plan
 - [eject_Wiki](eject_Wiki.md) — SigmaOS-eject Component Wiki
 
 ## Fleet
